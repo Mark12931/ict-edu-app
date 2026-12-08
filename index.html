@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Чек-лист цифровой безопасности и защиты аккаунтов</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+      --danger-border: #fecaca;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      max-width: 700px;
+      margin: 0 auto 6px;
+    }
+
+    header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
+    }
+
+    .panel h2 {
+      font-size: 17px;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #f8fafc;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    button {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 100%;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .counter {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .error-box {
+      display: none;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card-details {
+      font-size: 14px;
+      color: #334155;
+      white-space: pre-wrap;
+    }
+
+    .card-meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px 16px;
+      background: var(--card-bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Образовательный ИТ-портал • Кибербезопасность</div>
+    <h1>Чек-лист цифровой безопасности и защиты аккаунтов</h1>
+    <p>База правил цифровой гигиены и защиты личных данных в сети</p>
+  </header>
+
+  <div class="container">
+    <div id="errorBox" class="error-box"></div>
+
+    <section class="panel">
+      <h2>Добавить новое правило безопасности</h2>
+      <form id="addForm">
+        <div class="form-group">
+          <label for="titleInput">Правило безопасности</label>
+          <input
+            type="text"
+            id="titleInput"
+            placeholder="Например: Включить двухфакторную аутентификацию (2FA)"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="detailsInput">Зачем это нужно (угроза)</label>
+          <textarea
+            id="detailsInput"
+            placeholder="Например: Защищает аккаунт от взлома, даже если злоумышленник узнал ваш пароль"
+            required
+          ></textarea>
+        </div>
+        <button type="submit" id="submitBtn">Добавить</button>
+      </form>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Поиск по правилам или угрозам..."
+        />
+      </div>
+      <div class="counter" id="counter">Всего записей: 0</div>
+    </div>
+
+    <div id="cardsContainer" class="cards-grid"></div>
+  </div>
+
+  <script>
+    // === ВСТАВЬТЕ ВАШИ ДАННЫЕ ИЗ SUPABASE НИЖЕ ===
+    const SUPABASE_URL = 'https://oqywgrkwynyhfbyahvya.supabase.co/rest/v1/';
+    const SUPABASE_KEY = 'sb_publishable_2vQh5TJkEnNJ5Wnrf4gzkg__1i5Ng-L';
+    // =============================================
+
+    const errorBox = document.getElementById('errorBox');
+    const cardsContainer = document.getElementById('cardsContainer');
+    const counterEl = document.getElementById('counter');
+    const searchInput = document.getElementById('searchInput');
+    const addForm = document.getElementById('addForm');
+    const titleInput = document.getElementById('titleInput');
+    const detailsInput = document.getElementById('detailsInput');
+    const submitBtn = document.getElementById('submitBtn');
+
+    let allItems = [];
+    let supabaseClient = null;
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+    }
+
+    function hideError() {
+      errorBox.style.display = 'none';
+    }
+
+    function initSupabase() {
+      if (
+        !SUPABASE_URL.startsWith('http') ||
+        SUPABASE_KEY.includes('ВСТАВЬТЕ')
+      ) {
+        showError(
+          'Ошибка настройки: укажите корректные SUPABASE_URL и SUPABASE_KEY в коде файла index.html.'
+        );
+        return false;
+      }
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      return true;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderCards(items) {
+      counterEl.textContent = `Всего записей: ${items.length}`;
+
+      if (items.length === 0) {
+        cardsContainer.innerHTML =
+          '<div class="empty-state">Записей пока нет или по вашему запросу ничего не найдено.</div>';
+        return;
+      }
+
+      cardsContainer.innerHTML = items
+        .map(
+          (item) => `
+          <article class="card">
+            <div class="card-title">🛡️ ${escapeHtml(item.title || '')}</div>
+            <div class="card-details">${escapeHtml(item.details || '')}</div>
+            <div class="card-meta">Запись #${item.id}</div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function applyFilter() {
+      const query = searchInput.value.trim().toLowerCase();
+      if (!query) {
+        renderCards(allItems);
+        return;
+      }
+      const filtered = allItems.filter(
+        (item) =>
+          (item.title && item.title.toLowerCase().includes(query)) ||
+          (item.details && item.details.toLowerCase().includes(query))
+      );
+      renderCards(filtered);
+    }
+
+    async function loadItems() {
+      if (!supabaseClient) return;
+      hideError();
+
+      const { data, error } = await supabaseClient
+        .from('items')
+        .select('*')
+        .order('id', { ascending: false });
+
+      if (error) {
+        showError(
+          `Не удалось загрузить данные из Supabase: ${error.message}. Проверьте, отключен ли RLS для таблицы items.`
+        );
+        return;
+      }
+
+      allItems = data || [];
+      applyFilter();
+    }
+
+    addForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!supabaseClient) return;
+
+      const title = titleInput.value.trim();
+      const details = detailsInput.value.trim();
+
+      if (!title || !details) {
+        showError('Пожалуйста, заполните оба поля перед добавлением.');
+        return;
+      }
+
+      hideError();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Сохранение...';
+
+      const { error } = await supabaseClient
+        .from('items')
+        .insert([{ title, details }]);
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Добавить';
+
+      if (error) {
+        showError(`Ошибка при сохранении записи: ${error.message}`);
